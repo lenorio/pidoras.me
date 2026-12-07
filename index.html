@@ -5,53 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lenorio</title>
   <meta name="description" content="Личная страница Lenorio. Проекты, профили и связь в Telegram.">
-  <meta name="theme-color" content="#e9ede6">
+  <meta name="theme-color" content="#141811">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lenorio">
   <meta property="og:description" content="Проекты, профили и связь в Telegram.">
   <meta property="og:url" content="https://pidoras.me/">
   <link rel="canonical" href="https://pidoras.me/">
   <link rel="icon" href="favicon.ico">
-  <link rel="preload" href="assets/fonts/archivo-black-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css">
+  <script defer src="terminal.js"></script>
 </head>
 <body>
-  <div class="page">
-    <main class="sheet">
-      <section class="profile" aria-labelledby="name">
-        <h1 id="name">LENORIO</h1>
-        <div class="profile-body">
-          <div class="intro">
-            <p class="role">Фулстек-разработчик</p>
-            <p class="bio">Пишу код и занимаюсь дизайном.</p>
-            <a class="contact" href="https://t.me/lenorio">
-              <strong>Написать в Telegram</strong>
-              <span>@lenorio</span>
-            </a>
+  <main class="terminal" aria-labelledby="name">
+    <header class="titlebar">
+      <span class="session"><span aria-hidden="true">▰</span> guest@pidoras.me</span>
+      <span>tty1</span>
+    </header>
+    <div class="screen" id="screen">
+      <section class="welcome" id="welcome">
+        <p class="command-line" aria-hidden="true">guest@pidoras.me:~$ <span>whoami</span></p>
+        <div class="identity">
+          <div>
+            <h1 id="name">LENORIO<span aria-hidden="true">_</span></h1>
+            <p>Фулстек-разработчик</p>
+            <p class="muted">Пишу код и занимаюсь дизайном.</p>
           </div>
-          <div class="mark" aria-hidden="true">
-            <span class="mark-screen"></span>
-            <span class="mark-letter"></span>
-          </div>
+          <pre class="signature" aria-hidden="true">┌───────────┐
+│ ▸_        │
+│           │
+└─────┬─────┘
+    ══╧══</pre>
         </div>
       </section>
-
-      <nav class="directory" aria-labelledby="links">
-        <h2 id="links">Ссылки</h2>
-        <ul>
-          <li><a href="https://github.com/lenorio"><span>GitHub</span><small>Проекты и код</small></a></li>
-          <li><a href="https://discord.com/users/997421393106980924"><span>Discord</span><small>Профиль</small></a></li>
-          <li><a href="https://fakecrime.bio/rm"><span>fakecrime.bio</span><small>Проект</small></a></li>
-          <li><a href="https://music.yandex.ru/playlists/lk.f8ef0381-809d-4d29-87d3-26624d8aaadd?utm_source=pidoras.me"><span>Яндекс Музыка</span><small>Плейлист</small></a></li>
-          <li><a href="mailto:no-reply@lenorio.tech"><span>Почта</span><small>no-reply@lenorio.tech</small></a></li>
-        </ul>
+      <div id="output" role="log" aria-label="Вывод терминала"></div>
+      <form class="prompt" id="prompt" hidden>
+        <label for="command" id="prompt-label">guest@pidoras.me:~$</label>
+        <input id="command" name="command" aria-label="Команда терминала" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" enterkeyhint="go">
+        <button type="submit" aria-label="Выполнить команду">↵</button>
+      </form>
+      <nav class="links" id="directory" aria-label="Ссылки">
+        <a data-alias="telegram" href="https://t.me/lenorio">Telegram <small>@lenorio</small></a>
+        <a data-alias="github" href="https://github.com/lenorio">GitHub <small>Проекты и код</small></a>
+        <a data-alias="discord" href="https://discord.com/users/997421393106980924">Discord <small>Профиль</small></a>
+        <a data-alias="fakecrime" href="https://fakecrime.bio/rm">fakecrime.bio <small>Проект</small></a>
+        <a data-alias="music" href="https://music.yandex.ru/playlists/lk.f8ef0381-809d-4d29-87d3-26624d8aaadd?utm_source=pidoras.me">Яндекс Музыка <small>Плейлист</small></a>
+        <a data-alias="email" href="mailto:no-reply@lenorio.tech">Почта <small>no-reply@lenorio.tech</small></a>
       </nav>
-    </main>
-
-    <footer class="footer">
-      <a href="./" aria-label="pidoras.me, главная страница">pidoras.me</a>
-      <span>© 2026 Lenorio</span>
+    </div>
+    <footer class="statusbar" id="shortcuts" hidden>
+      <div class="shortcuts" aria-label="Быстрые команды">
+        <button type="button" data-command="help">help</button>
+        <button type="button" data-command="links">links</button>
+        <button type="button" data-command="projects">projects</button>
+        <button type="button" data-command="clear">clear</button>
+      </div>
+      <span class="keys">↑ ↓ история · Tab дополнение</span>
     </footer>
-  </div>
+  </main>
 </body>
 </html>
