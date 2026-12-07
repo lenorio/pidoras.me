@@ -1,0 +1,22 @@
+#!/bin/sh
+
+if [ "${0##*/}" = projects ]; then
+    set -- github fakecrime
+fi
+
+if [ "$#" -eq 0 ]; then
+    set -- telegram github discord fakecrime music email
+fi
+
+for alias do
+    case "$alias" in
+        telegram|github|discord|fakecrime|music|email)
+            url=$(cat "/home/guest/links/$alias") || exit
+            if [ -t 1 ]; then
+                printf '\033]8;;%s\033\\%s\033]8;;\033\\\n' "$url" "$url"
+            else
+                printf '%s\n' "$url"
+            fi ;;
+        *) printf 'links: неизвестная ссылка: %s\n' "$alias" >&2; exit 1 ;;
+    esac
+done

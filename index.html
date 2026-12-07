@@ -12,54 +12,44 @@
   <meta property="og:url" content="https://pidoras.me/">
   <link rel="canonical" href="https://pidoras.me/">
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="home.css">
-  <script defer src="terminal.js"></script>
+  <link rel="stylesheet" href="assets/runtime/xterm.css">
+  <link rel="stylesheet" href="home.css?v=2">
+  <script defer src="assets/runtime/xterm.js"></script>
+  <script defer src="assets/runtime/addon-fit.js"></script>
+  <script defer src="assets/runtime/addon-web-links.js"></script>
+  <script defer src="assets/runtime/libv86.js"></script>
+  <script defer src="terminal.js?v=2"></script>
 </head>
 <body>
-  <main class="terminal" aria-labelledby="name">
+  <main class="terminal" aria-label="Терминал Lenorio">
     <header class="titlebar">
-      <span class="session"><span aria-hidden="true">▰</span> guest@pidoras.me</span>
-      <span>tty1</span>
+      <h1><span aria-hidden="true">›_</span> guest@pidoras.me</h1>
+      <span id="status" role="status">ttyS0</span>
     </header>
-    <div class="screen" id="screen">
-      <section class="welcome" id="welcome">
-        <p class="command-line" aria-hidden="true">guest@pidoras.me:~$ <span>whoami</span></p>
-        <div class="identity">
-          <div>
-            <h1 id="name">LENORIO<span aria-hidden="true">_</span></h1>
-            <p>Фулстек-разработчик</p>
-            <p class="muted">Пишу код и занимаюсь дизайном.</p>
-          </div>
-          <pre class="signature" aria-hidden="true">┌───────────┐
-│ ▸_        │
-│           │
-└─────┬─────┘
-    ══╧══</pre>
-        </div>
-      </section>
-      <div id="output" role="log" aria-label="Вывод терминала"></div>
-      <form class="prompt" id="prompt" hidden>
-        <label for="command" id="prompt-label">guest@pidoras.me:~$</label>
-        <input id="command" name="command" aria-label="Команда терминала" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" enterkeyhint="go">
-        <button type="submit" aria-label="Выполнить команду">↵</button>
-      </form>
-      <nav class="links" id="directory" aria-label="Ссылки">
-        <a data-alias="telegram" href="https://t.me/lenorio">Telegram <small>@lenorio</small></a>
-        <a data-alias="github" href="https://github.com/lenorio">GitHub <small>Проекты и код</small></a>
-        <a data-alias="discord" href="https://discord.com/users/997421393106980924">Discord <small>Профиль</small></a>
-        <a data-alias="fakecrime" href="https://fakecrime.bio/rm">fakecrime.bio <small>Проект</small></a>
-        <a data-alias="music" href="https://music.yandex.ru/playlists/lk.f8ef0381-809d-4d29-87d3-26624d8aaadd?utm_source=pidoras.me">Яндекс Музыка <small>Плейлист</small></a>
-        <a data-alias="email" href="mailto:no-reply@lenorio.tech">Почта <small>no-reply@lenorio.tech</small></a>
-      </nav>
+    <div class="screen">
+      <div id="console" aria-label="Консоль Linux"></div>
+      <noscript><p>Для запуска терминала нужен JavaScript. Контакты доступны ниже.</p></noscript>
     </div>
-    <footer class="statusbar" id="shortcuts" hidden>
-      <div class="shortcuts" aria-label="Быстрые команды">
-        <button type="button" data-command="help">help</button>
-        <button type="button" data-command="links">links</button>
-        <button type="button" data-command="projects">projects</button>
-        <button type="button" data-command="clear">clear</button>
+    <footer class="statusbar">
+      <span class="machine">ttyS0 <span aria-hidden="true">/</span> Alpine Linux</span>
+      <div class="keys" id="terminal-keys" hidden>
+        <button type="button" data-key="tab">Tab</button>
+        <button type="button" data-key="up" aria-label="Предыдущая команда">↑</button>
+        <button type="button" data-key="down" aria-label="Следующая команда">↓</button>
+        <button type="button" data-key="interrupt">Ctrl+C</button>
       </div>
-      <span class="keys">↑ ↓ история · Tab дополнение</span>
+      <button type="button" id="restart" hidden>Перезапуск</button>
+      <details class="contacts" id="contacts" open>
+        <summary>Контакты</summary>
+        <nav class="links" id="directory" aria-label="Ссылки">
+          <a data-alias="telegram" href="https://t.me/lenorio">Telegram <small>@lenorio</small></a>
+          <a data-alias="github" href="https://github.com/lenorio">GitHub <small>Проекты и код</small></a>
+          <a data-alias="discord" href="https://discord.com/users/997421393106980924">Discord <small>Профиль</small></a>
+          <a data-alias="fakecrime" href="https://fakecrime.bio/rm">fakecrime.bio <small>Проект</small></a>
+          <a data-alias="music" href="https://music.yandex.ru/playlists/lk.f8ef0381-809d-4d29-87d3-26624d8aaadd?utm_source=pidoras.me">Яндекс Музыка <small>Плейлист</small></a>
+          <a data-alias="email" href="mailto:no-reply@lenorio.tech">Почта <small>no-reply@lenorio.tech</small></a>
+        </nav>
+      </details>
     </footer>
   </main>
 </body>

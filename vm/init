@@ -1,0 +1,29 @@
+#!/bin/busybox sh
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mkdir -p /dev/pts /dev/shm
+/bin/busybox mount -t devpts devpts /dev/pts
+/bin/busybox mount -t tmpfs tmpfs /dev/shm
+/bin/busybox hostname pidoras.me
+
+export TERM=xterm-256color
+export LANG=C.UTF-8
+
+# The second UART carries only the window size of the first UART.
+resize_terminal() {
+  /bin/busybox stty raw -echo -F /dev/ttyS1
+  while IFS=' ' read -r rows cols; do
+    case "$rows:$cols" in
+      *[!0-9:]*|:*|*:) continue ;;
+    esac
+    /bin/busybox stty -F /dev/ttyS0 rows "$rows" cols "$cols"
+  done < /dev/ttyS1
+}
+resize_terminal &
+
+while true; do
+  /bin/busybox setsid -c /bin/busybox su -l -s /bin/bash guest </dev/ttyS0 >/dev/ttyS0 2>&1
+done
