@@ -1,4 +1,5 @@
 /vm/build.sh text eol=lf
+/vm/debian.sh text eol=lf
 /vm/init text eol=lf
 /vm/links text eol=lf
 /vm/profile.sh text eol=lf

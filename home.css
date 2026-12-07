@@ -15,7 +15,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; padding: clamp(4px, 2.2vw, 36px); }
-button, summary { font: inherit; cursor: pointer; }
+button, summary, input, select { font: inherit; }
+button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { color: var(--background); background: var(--accent); }
 a { color: var(--accent); text-underline-offset: .22em; }
@@ -45,10 +46,13 @@ a:hover { color: var(--text); }
 .titlebar { justify-content: space-between; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
 .statusbar { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
 h1 { margin: 0; color: var(--text); font-size: 1em; font-weight: 500; }
-h1 span { color: var(--accent); font-weight: 700; margin-right: .55em; }
+h1 span[aria-hidden] { color: var(--accent); font-weight: 700; margin-right: .55em; }
 
 .screen { display: flex; flex-direction: column; min-width: 0; padding: clamp(5px, 1.5vw, 20px); }
-#console { flex: 1; min-height: 0; min-width: 0; }
+.consoles { position: relative; flex: 1; min-height: 0; min-width: 0; }
+.console { position: absolute; inset: 0; }
+.console[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.terminal.is-dropping { outline: 2px dashed var(--accent); outline-offset: -4px; }
 .xterm, .xterm-viewport { height: 100%; }
 .xterm-viewport { scrollbar-color: var(--line) var(--screen); }
 
@@ -65,7 +69,7 @@ h1 span { color: var(--accent); font-weight: 700; margin-right: .55em; }
 .statusbar button:hover, .contacts summary:hover { border-color: var(--accent); }
 .statusbar button:disabled { opacity: .6; cursor: default; }
 .contacts { position: relative; }
-.links {
+.links, .settings-panel {
   display: grid;
   gap: 7px;
   position: absolute;
@@ -81,6 +85,26 @@ h1 span { color: var(--accent); font-weight: 700; margin-right: .55em; }
 }
 .links a { overflow-wrap: anywhere; }
 .links small { color: var(--muted); margin-left: .35em; }
+.settings-panel {
+  width: min(394px, 88vw);
+  max-height: 72dvh;
+  overflow: auto;
+  gap: 12px;
+}
+.settings-panel form, .transfer { display: grid; gap: 6px; min-width: 0; }
+.settings-panel input, .settings-panel select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 7px;
+  background: var(--screen);
+  color: var(--text);
+}
+.settings-actions, #download-form div { display: flex; flex-wrap: wrap; gap: 6px; }
+#download-form input { flex: 1; }
+#machine-message { color: var(--muted); overflow-wrap: anywhere; }
+#machine-message:empty { display: none; }
 
 @media (max-width: 600px) {
   :root { font-size: 12px; }
@@ -88,4 +112,7 @@ h1 span { color: var(--accent); font-weight: 700; margin-right: .55em; }
   .statusbar button, .contacts summary { min-height: 38px; padding-inline: 5px; }
   .contacts summary { display: flex; align-items: center; }
   .machine { display: none; }
+  .settings { position: static; }
+  .statusbar { position: relative; }
+  .settings-panel { right: 6px; }
 }

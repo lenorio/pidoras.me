@@ -4,25 +4,53 @@ export PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
-/bin/busybox mkdir -p /dev/pts /dev/shm
+/bin/busybox mkdir -p /dev/pts /dev/shm /tmp
+/bin/busybox chmod 1777 /tmp
 /bin/busybox mount -t devpts devpts /dev/pts
 /bin/busybox mount -t tmpfs tmpfs /dev/shm
 /bin/busybox hostname pidoras.me
+/bin/busybox ip link set lo up
+
+if [ -x /usr/sbin/sshd ]; then
+  if ! /bin/busybox grep -q '^sshd:' /etc/passwd; then
+    /bin/busybox addgroup -S sshd
+    /bin/busybox adduser -S -D -H -s /sbin/nologin -G sshd sshd
+  fi
+  /bin/busybox mkdir -p /run/sshd
+fi
+
+/bin/busybox modprobe virtio_pci
+/bin/busybox modprobe 9pnet_virtio
+/bin/busybox modprobe 9p
+/bin/busybox mkdir -p /mnt/shared
+if /bin/busybox mount -t 9p -o trans=virtio,version=9p2000.L,cache=none host9p /mnt/shared; then
+  /bin/busybox chmod 0777 /mnt/shared
+fi
 
 export TERM=xterm-256color
 export LANG=C.UTF-8
 
-# The second UART carries only the window size of the first UART.
+# UART1 carries window sizes for the guest and root serial consoles.
 resize_terminal() {
   /bin/busybox stty raw -echo -F /dev/ttyS1
-  while IFS=' ' read -r rows cols; do
+  while IFS=' ' read -r port rows cols; do
+    case "$port" in 0|2) ;; *) continue ;; esac
     case "$rows:$cols" in
       *[!0-9:]*|:*|*:) continue ;;
     esac
-    /bin/busybox stty -F /dev/ttyS0 rows "$rows" cols "$cols"
+    /bin/busybox stty -F "/dev/ttyS$port" rows "$rows" cols "$cols"
   done < /dev/ttyS1
 }
 resize_terminal &
+
+root_console() {
+  export HOME=/root USER=root LOGNAME=root
+  while true; do
+    cd /root
+    /bin/busybox setsid -c /bin/bash -l </dev/ttyS2 >/dev/ttyS2 2>&1
+  done
+}
+root_console &
 
 while true; do
   /bin/busybox setsid -c /bin/busybox su -l -s /bin/bash guest </dev/ttyS0 >/dev/ttyS0 2>&1

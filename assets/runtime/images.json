@@ -1,0 +1,26 @@
+{
+  "alpine": {
+    "parts": [
+      "alpine.0.bin"
+    ],
+    "size": 21701190,
+    "digest": "0d677ba618762bee38c9e2b7b90465dbf87144c8bbb6045ccb483cf3c1d7f4cf"
+  },
+  "alpine-dev": {
+    "parts": [
+      "alpine-dev.0.bin",
+      "alpine-dev.1.bin",
+      "alpine-dev.2.bin",
+      "alpine-dev.3.bin"
+    ],
+    "size": 140200541,
+    "digest": "c8b26841e67a1296cad323bc3349c6a298f7602a102564112a5e6046ee2cf928"
+  },
+  "debian": {
+    "parts": [
+      "debian.0.bin"
+    ],
+    "size": 31901355,
+    "digest": "d76dbe053f910aaada4bc4fce04623671b40515334d5249adfdbcef6ca92f166"
+  }
+}

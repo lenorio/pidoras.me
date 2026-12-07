@@ -7,6 +7,7 @@ const files = {
   "xterm.js": "@xterm/xterm/lib/xterm.js",
   "xterm.css": "@xterm/xterm/css/xterm.css",
   "addon-fit.js": "@xterm/addon-fit/lib/addon-fit.js",
+  "addon-serialize.js": "@xterm/addon-serialize/lib/addon-serialize.js",
   "addon-web-links.js": "@xterm/addon-web-links/lib/addon-web-links.js",
   "libv86.js": "v86/build/libv86.js",
   "v86.wasm": "v86/build/v86.wasm",

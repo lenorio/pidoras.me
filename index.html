@@ -13,32 +13,74 @@
   <link rel="canonical" href="https://pidoras.me/">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/runtime/xterm.css">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
   <script defer src="assets/runtime/xterm.js"></script>
   <script defer src="assets/runtime/addon-fit.js"></script>
+  <script defer src="assets/runtime/addon-serialize.js"></script>
   <script defer src="assets/runtime/addon-web-links.js"></script>
   <script defer src="assets/runtime/libv86.js"></script>
-  <script defer src="terminal.js?v=2"></script>
+  <script type="module" src="terminal.js?v=3"></script>
 </head>
 <body>
   <main class="terminal" aria-label="Терминал Lenorio">
     <header class="titlebar">
-      <h1><span aria-hidden="true">›_</span> guest@pidoras.me</h1>
+      <h1><span aria-hidden="true">›_</span> <span id="session-name">guest@pidoras.me</span></h1>
       <span id="status" role="status">ttyS0</span>
     </header>
     <div class="screen">
-      <div id="console" aria-label="Консоль Linux"></div>
+      <div class="consoles">
+        <div class="console" id="console" aria-label="Консоль Linux"></div>
+        <div class="console" id="root-console" aria-label="Консоль root" aria-hidden="true"></div>
+      </div>
       <noscript><p>Для запуска терминала нужен JavaScript. Контакты доступны ниже.</p></noscript>
     </div>
     <footer class="statusbar">
-      <span class="machine">ttyS0 <span aria-hidden="true">/</span> Alpine Linux</span>
+      <span class="machine" id="machine">Alpine Linux</span>
       <div class="keys" id="terminal-keys" hidden>
         <button type="button" data-key="tab">Tab</button>
         <button type="button" data-key="up" aria-label="Предыдущая команда">↑</button>
         <button type="button" data-key="down" aria-label="Следующая команда">↓</button>
         <button type="button" data-key="interrupt">Ctrl+C</button>
       </div>
-      <button type="button" id="restart" hidden>Перезапуск</button>
+      <details class="contacts settings" id="settings" hidden>
+        <summary>Машина</summary>
+        <div class="settings-panel">
+          <form id="machine-form">
+            <label for="distro">Система</label>
+            <select id="distro">
+              <option value="alpine">Alpine Linux</option>
+              <option value="alpine-dev">Alpine Dev · GCC, Python, Node.js</option>
+              <option value="debian">Debian 12</option>
+            </select>
+            <label for="memory">Оперативная память</label>
+            <select id="memory">
+              <option value="256">256 МиБ</option>
+              <option value="512">512 МиБ</option>
+              <option value="768">768 МиБ</option>
+              <option value="1024">1024 МиБ</option>
+            </select>
+            <button type="submit" id="restart">Запустить заново</button>
+            <small>Новый запуск сбрасывает текущий сеанс. Снимок хранится в браузере.</small>
+          </form>
+          <div class="settings-actions">
+            <button type="button" id="toggle-root" aria-pressed="false" disabled>Открыть root</button>
+            <button type="button" id="save-state" disabled>Сохранить снимок</button>
+            <button type="button" id="restore-state">Восстановить</button>
+          </div>
+          <div class="transfer">
+            <label for="upload">Загрузить в <code>~/shared</code></label>
+            <input id="upload" type="file" multiple disabled>
+            <form id="download-form">
+              <label for="download-name">Скачать из <code>~/shared</code></label>
+              <div>
+                <input id="download-name" name="name" type="text" placeholder="Имя файла" required>
+                <button type="submit" id="download" disabled>Скачать</button>
+              </div>
+            </form>
+          </div>
+          <output id="machine-message" aria-live="polite"></output>
+        </div>
+      </details>
       <details class="contacts" id="contacts" open>
         <summary>Контакты</summary>
         <nav class="links" id="directory" aria-label="Ссылки">

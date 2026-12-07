@@ -1,4 +1,4 @@
-"""Package the Alpine root filesystem and portfolio files as a Linux initramfs."""
+"""Package a distro root filesystem and portfolio files as a Linux initramfs."""
 
 import gzip
 import os
@@ -41,6 +41,7 @@ def package(root, destination):
         "home/guest": (folder, b"", guest, (0, 0)),
         "home/guest/links": (folder, b"", guest, (0, 0)),
         "home/guest/projects": (folder, b"", guest, (0, 0)),
+        "home/guest/shared": (stat.S_IFLNK | 0o777, b"/mnt/shared", guest, (0, 0)),
         "home/guest/about.txt": (
             regular, "Lenorio\nФулстек-разработчик. Пишу код и занимаюсь дизайном.\n".encode(),
             guest, (0, 0),
